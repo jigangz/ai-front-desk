@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+:root {
+  /* product chrome — warm lobby */
+  --cream: #f6f1e6;
+  --cream-deep: #ece5d2;
+  --card: #fffdf7;
+  --ink: #221d14;
+  --ink-soft: #6e6450;
+  --ink-faint: #a2987f;
+  --line: #e3dac4;
+  --line-strong: #d2c7ab;
+  --brass: #a8741a;
+  --brass-deep: #7c5410;
+  --brass-bright: #d99b23;
+  --brass-wash: #f6ead0;
+
+  /* back office — night console */
+  --console: #14161c;
+  --console-2: #1b1e26;
+  --console-3: #232734;
+  --console-line: #2d3140;
+  --console-line-soft: #232734;
+  --console-text: #ece9df;
+  --console-soft: #9097a8;
+  --console-faint: #5d6373;
+  --glow: #f2b63c;
+  --hot: #ff6047;
+  --warm: #f2b63c;
+  --cold: #6aa6ff;
+  --ok: #41cf8e;
+
+  --font-display: "Gambetta", Georgia, serif;
+  --font-body: "General Sans", "Segoe UI", sans-serif;
+  --font-mono: var(--font-jet), "JetBrains Mono", monospace;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-brass-bright: var(--brass-bright);
+  --color-brass-wash: var(--brass-wash);
+  --color-console: var(--console);
+  --color-console-2: var(--console-2);
+  --color-console-3: var(--console-3);
+  --color-console-line: var(--console-line);
+  --color-console-line-soft: var(--console-line-soft);
+  --color-console-text: var(--console-text);
+  --color-console-soft: var(--console-soft);
+  --color-console-faint: var(--console-faint);
+  --color-glow: var(--glow);
+  --color-hot: var(--hot);
+  --color-warm: var(--warm);
+  --color-cold: var(--cold);
+  --color-ok: var(--ok);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* faint paper grain on the lobby chrome */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: radial-gradient(var(--line) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
+
+::selection {
+  background: var(--brass-bright);
+  color: var(--ink);
+}
+
+/* scrollbars inside the two stage windows */
+.stage-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.stage-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.stage-scroll::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+}
+.console-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--console-line) transparent;
+}
+.console-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.console-scroll::-webkit-scrollbar-thumb {
+  background: var(--console-line);
+  border-radius: 8px;
+}
+
+/* ---------- animations ---------- */
+
+/* chat bubbles */
+@keyframes msg-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.msg-pop {
+  animation: msg-pop 0.28s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* typing indicator dots */
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typing-dot 1.1s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* a lead field locking in on the console */
+@keyframes slot-fill {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+    background-color: color-mix(in srgb, var(--glow) 32%, transparent);
+    box-shadow: 0 0 0 1px var(--glow);
+  }
+  55% {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--glow) 18%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.slot-fill {
+  animation: slot-fill 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  border-radius: 6px;
+}
+
+/* activity feed line */
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.feed-in {
+  animation: feed-in 0.32s ease-out both;
+}
+
+/* email notification rising into the inbox */
+@keyframes mail-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.003);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.mail-rise {
+  animation: mail-rise 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* front-desk bell */
+@keyframes bell-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  15% {
+    transform: rotate(16deg);
+  }
+  35% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+}
+.bell-ring {
+  animation: bell-ring 0.7s ease-in-out both;
+  transform-origin: top center;
+}
+
+/* HOT stamp */
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+.stamp-in {
+  animation: stamp-in 0.32s cubic-bezier(0.3, 1.4, 0.4, 1) both;
+}
+
+/* live pulse dot */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-out infinite;
+}
+
+/* data pulse traveling down the pipe between the two panes */
+@keyframes pipe-flow {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+}
+.pipe-flow {
+  animation: pipe-flow 0.8s ease-in-out both;
+}
+
+/* chat launcher attention nudge */
+@keyframes launcher-nudge {
+  0%,
+  85%,
+  100% {
+    transform: scale(1);
+  }
+  90% {
+    transform: scale(1.07);
+  }
+  95% {
+    transform: scale(0.98);
+  }
+}
+.launcher-nudge {
+  animation: launcher-nudge 3.4s ease-in-out infinite;
+}
+
+/* crossfade when switching businesses */
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-swap {
+  animation: fade-swap 0.4s ease-out both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg-pop,
+  .slot-fill,
+  .feed-in,
+  .mail-rise,
+  .stamp-in,
+  .fade-swap {
+    animation-duration: 0.01s;
+  }
+  .typing-dot,
+  .pulse-dot,
+  .pipe-flow,
+  .launcher-nudge,
+  .bell-ring,
+  .spin {
+    animation: none;
+  }
+}
